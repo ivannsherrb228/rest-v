@@ -59,7 +59,7 @@ g++ -std=c++17 tests/test_insurance.cpp -o test_insurance
 python3 tests/http_checks.py ./rest_server insurance evidence_local
 python3 tests/capture_coursework.py --binary ./rest_server --api-only --output api_evidence
 ```
-В evidence хранятся действительные протоколы испытаний в Linux. Базовый вариант восстановлен из учебного архива (ROMI/ROAS, 20 тестов, исходная обработка ошибок). Четыре отклонения RBAC сохранены и описаны в отчёте. На macOS (arm64, Apple Clang 21.0.0) подтверждены 13 из 13 HTTP-проверок и 40 из 40 встроенных тестов; протокол — `evidence/macos-checks.json`. Результаты CI для Linux, Windows и macOS доступны во вкладке Actions после запуска.
+В evidence хранятся действительные протоколы испытаний в Linux. Базовый вариант восстановлен из учебного архива (ROMI/ROAS, 20 тестов, исходная обработка ошибок). Четыре отклонения RBAC сохранены и описаны в отчёте. На macOS (arm64, Apple Clang 21.0.0) подтверждены 13 из 13 HTTP-проверок и 40 из 40 встроенных тестов; протокол — `evidence/macos-checks.json`. Автоматический CI (Build and test) выполняет сборку, модульные и HTTP-тесты на Linux и Windows при каждом push или pull request. Дополнительная проверка macOS сохраняет тот же набор тестов и запускается вручную во вкладке Actions (macOS build and test → Run workflow), поскольку runner macOS периодически недоступен. Результаты локальной проверки macOS приведены в протоколе выше.
 
 ## Получение скриншотов на macOS
 
