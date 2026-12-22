@@ -13,7 +13,17 @@ jobs:
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
       - name: Configure
+        if: runner.os != 'Windows'
         run: cmake -S . -B build
+      - name: Configure with SQLite on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $vcpkg = $env:VCPKG_INSTALLATION_ROOT
+          if (-not $vcpkg) { $vcpkg = 'C:\vcpkg' }
+          & "$vcpkg\vcpkg.exe" install sqlite3:x64-windows
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake -S . -B build "-DCMAKE_TOOLCHAIN_FILE=$vcpkg/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=x64-windows -DREST_USE_CMAKE_SQLITE=ON
       - name: Build
         run: cmake --build build --config Release
       - name: Module tests
@@ -23,9 +33,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: SQLite runtime on Windows
-        if: runner.os == 'Windows'
-        run: python tests/install_windows_sqlite.py build/Release
       - name: HTTP smoke test
         shell: bash
         run: |

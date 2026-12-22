@@ -81,7 +81,7 @@ def main():
             proc=subprocess.Popen([str(binary)],cwd=tmp,stdout=log,stderr=subprocess.STDOUT)
             try:
                 for _ in range(100):
-                    if proc.poll() is not None:raise RuntimeError('Server exited. See server.log.')
+                    if proc.poll() is not None:raise RuntimeError(f'Server exited with code {proc.returncode} (0x{proc.returncode & 0xFFFFFFFF:08X}). See server.log.')
                     try:
                         with urlopen(BASE+'/health',timeout=.3) as r:
                             if r.status==200:break

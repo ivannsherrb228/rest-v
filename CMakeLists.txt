@@ -25,6 +25,12 @@ target_link_libraries(rest_server PRIVATE Threads::Threads)
 if(WIN32)
     # Windows: сокеты линкуются отдельно
     target_link_libraries(rest_server PRIVATE ws2_32)
+    option(REST_USE_CMAKE_SQLITE "Link SQLite discovered by CMake on Windows" OFF)
+    if(REST_USE_CMAKE_SQLITE)
+        find_package(SQLite3 REQUIRED)
+        target_compile_definitions(rest_server PRIVATE REST_USE_CMAKE_SQLITE=1)
+        target_link_libraries(rest_server PRIVATE SQLite::SQLite3)
+    endif()
 else()
     # Linux / macOS: системная SQLite
     find_package(SQLite3 REQUIRED)
