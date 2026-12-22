@@ -3,6 +3,7 @@ on: [push, pull_request]
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
@@ -17,6 +18,14 @@ jobs:
         run: cmake --build build --config Release
       - name: Module tests
         run: ctest --test-dir build -C Release --output-on-failure
+      - name: Set up Python on Windows
+        if: runner.os == 'Windows'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: SQLite runtime on Windows
+        if: runner.os == 'Windows'
+        run: python tests/install_windows_sqlite.py build/Release
       - name: HTTP smoke test
         shell: bash
         run: |
@@ -24,4 +33,11 @@ jobs:
             python tests/capture_coursework.py --binary build/Release/rest_server.exe --api-only --output ci-evidence
           else
             python3 tests/capture_coursework.py --binary build/rest_server --api-only --output ci-evidence
+          fi
+      - name: Print server log on failure
+        if: failure()
+        shell: bash
+        run: |
+          if [ -f ci-evidence/server.log ]; then
+            cat ci-evidence/server.log
           fi
