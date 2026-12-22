@@ -1,0 +1,8 @@
+digraph G { graph [rankdir=TB, bgcolor="white", margin=0.1, nodesep=0.35, ranksep=0.35]; node [fontname="DejaVu Sans", fontsize=13, shape=box, color=black, style=solid, margin="0.14,0.09"]; edge [fontname="DejaVu Sans",fontsize=11,arrowsize=0.75,color=black];
+
+s [label="Старт",shape=oval]; i [label="Output",shape=parallelogram]; c [label="Создать поток,
+задать классическую локаль"]; f [label="Записать поля JSON:
+mode, insured_sum, тарифы,
+премия с 2 знаками, limit_reached"]; o [label="Вернуть строку JSON",shape=parallelogram]; e [label="Окончание",shape=oval]; s->i->c->f->o->e;
+
+}

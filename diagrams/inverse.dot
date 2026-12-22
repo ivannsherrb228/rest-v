@@ -1,0 +1,5 @@
+digraph G { graph [rankdir=TB, bgcolor="white", margin=0.1, nodesep=0.35, ranksep=0.35]; node [fontname="DejaVu Sans", fontsize=13, shape=box, color=black, style=solid, margin="0.14,0.09"]; edge [fontname="DejaVu Sans",fontsize=11,arrowsize=0.75,color=black];
+
+s [label="Старт",shape=oval]; i [label="budget, num",shape=parallelogram]; v [label="sum = budget × D div num"]; q [label="sum > 1 млрд?",shape=diamond]; cap [label="sum = 1 млрд"]; o [label="Вернуть sum (рубли)",shape=parallelogram]; e [label="Окончание",shape=oval]; s->i->v->q; q->cap[label="Да"]; q->o[label="Нет"]; cap->o->e;
+
+}

@@ -1,0 +1,21 @@
+Apartment	{"mode":1,"insured_sum":2000000,"annual_tariff_percent":0.15,"period_tariff_percent":0.15,"premium":3000.00,"limit_reached":false}	{"mode":1,"insured_sum":2000000,"annual_tariff_percent":0.15,"period_tariff_percent":0.15,"premium":3000.00,"limit_reached":false}	PASSED
+House medium risk secured	{"mode":1,"insured_sum":4000000,"annual_tariff_percent":0.28125,"period_tariff_percent":0.28125,"premium":11250.00,"limit_reached":false}	{"mode":1,"insured_sum":4000000,"annual_tariff_percent":0.28125,"period_tariff_percent":0.28125,"premium":11250.00,"limit_reached":false}	PASSED
+Commercial short term	{"mode":1,"insured_sum":3000000,"annual_tariff_percent":0.6,"period_tariff_percent":0.3,"premium":9000.00,"limit_reached":false}	{"mode":1,"insured_sum":3000000,"annual_tariff_percent":0.6,"period_tariff_percent":0.3,"premium":9000.00,"limit_reached":false}	PASSED
+Minimum amount term	{"mode":1,"insured_sum":1,"annual_tariff_percent":0.135,"period_tariff_percent":0.01125,"premium":0.00,"limit_reached":false}	{"mode":1,"insured_sum":1,"annual_tariff_percent":0.135,"period_tariff_percent":0.01125,"premium":0.00,"limit_reached":false}	PASSED
+Maximum amount	{"mode":1,"insured_sum":1000000000,"annual_tariff_percent":0.6,"period_tariff_percent":0.6,"premium":6000000.00,"limit_reached":false}	{"mode":1,"insured_sum":1000000000,"annual_tariff_percent":0.6,"period_tariff_percent":0.6,"premium":6000000.00,"limit_reached":false}	PASSED
+Inverse exact	{"mode":2,"insured_sum":4000000,"annual_tariff_percent":0.28125,"period_tariff_percent":0.28125,"premium":11250.00,"limit_reached":false}	{"mode":2,"insured_sum":4000000,"annual_tariff_percent":0.28125,"period_tariff_percent":0.28125,"premium":11250.00,"limit_reached":false}	PASSED
+Inverse floor	{"mode":2,"insured_sum":166,"annual_tariff_percent":0.6,"period_tariff_percent":0.6,"premium":1.00,"limit_reached":false}	{"mode":2,"insured_sum":166,"annual_tariff_percent":0.6,"period_tariff_percent":0.6,"premium":1.00,"limit_reached":false}	PASSED
+Inverse capped	{"mode":2,"insured_sum":1000000000,"annual_tariff_percent":0.135,"period_tariff_percent":0.01125,"premium":112500.00,"limit_reached":true}	{"mode":2,"insured_sum":1000000000,"annual_tariff_percent":0.135,"period_tariff_percent":0.01125,"premium":112500.00,"limit_reached":true}	PASSED
+Invalid mode	mode must be 1 or 2	mode must be 1 or 2	PASSED
+Bad property	property_type must be an integer in [1, 3]	property_type must be an integer in [1, 3]	PASSED
+Fractional risk	risk_level must be an integer in [1, 3]	risk_level must be an integer in [1, 3]	PASSED
+Bad security	security must be 0 or 1	security must be 0 or 1	PASSED
+Zero months	months must be an integer in [1, 12]	months must be an integer in [1, 12]	PASSED
+Excess term	months must be an integer in [1, 12]	months must be an integer in [1, 12]	PASSED
+Zero sum	insured_sum must be an integer in [1, 1000000000]	insured_sum must be an integer in [1, 1000000000]	PASSED
+Negative budget	budget must be an integer in [1, 1000000000]	budget must be an integer in [1, 1000000000]	PASSED
+Missing sum	Missing field: insured_sum	Missing field: insured_sum	PASSED
+Unexpected field	Unexpected field	Unexpected field	PASSED
+Invalid numeric type	Expected a flat JSON object with numeric fields	Expected a flat JSON object with numeric fields	PASSED
+Duplicate field	Duplicate field: mode	Duplicate field: mode	PASSED
+20/20 passed

@@ -1,0 +1,667 @@
+[
+  {
+    "name": "Health",
+    "method": "GET",
+    "path": "/health",
+    "expected": 200,
+    "actual": 200,
+    "body": {
+      "status": "ok"
+    },
+    "passed": true
+  },
+  {
+    "name": "Counters",
+    "method": "GET",
+    "path": "/api/v1.1/counters",
+    "expected": 200,
+    "actual": 200,
+    "body": {
+      "total_accounts": 3,
+      "successful_calculations": 0,
+      "failed_validations": 0
+    },
+    "passed": true
+  },
+  {
+    "name": "Public history",
+    "method": "GET",
+    "path": "/api/v1.1/history",
+    "expected": 200,
+    "actual": 200,
+    "body": [],
+    "passed": true
+  },
+  {
+    "name": "Register",
+    "method": "POST",
+    "path": "/api/v1.1/auth/register",
+    "expected": 200,
+    "actual": 200,
+    "body": {
+      "message": "User registered"
+    },
+    "passed": true
+  },
+  {
+    "name": "Duplicate registration",
+    "method": "POST",
+    "path": "/api/v1.1/auth/register",
+    "expected": 409,
+    "actual": 409,
+    "body": {
+      "status": 409,
+      "error": "Request failed",
+      "path": "/api/v1.1/auth/register"
+    },
+    "passed": true
+  },
+  {
+    "name": "Wrong login",
+    "method": "POST",
+    "path": "/api/v1.1/auth/login",
+    "expected": 401,
+    "actual": 401,
+    "body": {
+      "status": 401,
+      "error": "Request failed",
+      "path": "/api/v1.1/auth/login"
+    },
+    "passed": true
+  },
+  {
+    "name": "Login user1",
+    "method": "POST",
+    "path": "/api/v1.1/auth/login",
+    "expected": 200,
+    "actual": 200,
+    "body": {
+      "token": "[redacted]",
+      "role": "user"
+    },
+    "passed": true
+  },
+  {
+    "name": "Login admin1",
+    "method": "POST",
+    "path": "/api/v1.1/auth/login",
+    "expected": 200,
+    "actual": 200,
+    "body": {
+      "token": "[redacted]",
+      "role": "admin"
+    },
+    "passed": true
+  },
+  {
+    "name": "Login owner1",
+    "method": "POST",
+    "path": "/api/v1.1/auth/login",
+    "expected": 200,
+    "actual": 200,
+    "body": {
+      "token": "[redacted]",
+      "role": "owner"
+    },
+    "passed": true
+  },
+  {
+    "name": "Profile guest",
+    "method": "GET",
+    "path": "/api/v1.1/auth/profile",
+    "expected": 401,
+    "actual": 401,
+    "body": {
+      "status": 401,
+      "error": "Request failed",
+      "path": "/api/v1.1/auth/profile"
+    },
+    "passed": true
+  },
+  {
+    "name": "Profile user",
+    "method": "GET",
+    "path": "/api/v1.1/auth/profile",
+    "expected": 200,
+    "actual": 200,
+    "body": {
+      "username": "user1",
+      "role": "user",
+      "ttl_seconds_left": 300
+    },
+    "passed": true
+  },
+  {
+    "name": "Refresh",
+    "method": "POST",
+    "path": "/api/v1.1/auth/refresh",
+    "expected": 200,
+    "actual": 200,
+    "body": {
+      "message": "Token refreshed"
+    },
+    "passed": true
+  },
+  {
+    "name": "Users guest",
+    "method": "GET",
+    "path": "/api/v1.1/auth/users",
+    "expected": 401,
+    "actual": 403,
+    "body": {
+      "status": 403,
+      "error": "Request failed",
+      "path": "/api/v1.1/auth/users"
+    },
+    "passed": false
+  },
+  {
+    "name": "Users user",
+    "method": "GET",
+    "path": "/api/v1.1/auth/users",
+    "expected": 403,
+    "actual": 403,
+    "body": {
+      "status": 403,
+      "error": "Request failed",
+      "path": "/api/v1.1/auth/users"
+    },
+    "passed": true
+  },
+  {
+    "name": "Users admin",
+    "method": "GET",
+    "path": "/api/v1.1/auth/users",
+    "expected": 200,
+    "actual": 200,
+    "body": [
+      {
+        "id": 1,
+        "username": "owner1",
+        "role": "owner"
+      },
+      {
+        "id": 2,
+        "username": "admin1",
+        "role": "admin"
+      },
+      {
+        "id": 3,
+        "username": "user1",
+        "role": "user"
+      },
+      {
+        "id": 4,
+        "username": "course_test",
+        "role": "user"
+      }
+    ],
+    "passed": true
+  },
+  {
+    "name": "Users owner",
+    "method": "GET",
+    "path": "/api/v1.1/auth/users",
+    "expected": 200,
+    "actual": 200,
+    "body": [
+      {
+        "id": 1,
+        "username": "owner1",
+        "role": "owner"
+      },
+      {
+        "id": 2,
+        "username": "admin1",
+        "role": "admin"
+      },
+      {
+        "id": 3,
+        "username": "user1",
+        "role": "user"
+      },
+      {
+        "id": 4,
+        "username": "course_test",
+        "role": "user"
+      }
+    ],
+    "passed": true
+  },
+  {
+    "name": "Stats guest",
+    "method": "GET",
+    "path": "/api/v1.1/admin/stats",
+    "expected": 401,
+    "actual": 403,
+    "body": {
+      "status": 403,
+      "error": "Request failed",
+      "path": "/api/v1.1/admin/stats"
+    },
+    "passed": false
+  },
+  {
+    "name": "Stats user",
+    "method": "GET",
+    "path": "/api/v1.1/admin/stats",
+    "expected": 403,
+    "actual": 403,
+    "body": {
+      "status": 403,
+      "error": "Request failed",
+      "path": "/api/v1.1/admin/stats"
+    },
+    "passed": true
+  },
+  {
+    "name": "Stats admin",
+    "method": "GET",
+    "path": "/api/v1.1/admin/stats",
+    "expected": 200,
+    "actual": 200,
+    "body": [
+      {
+        "id": 4,
+        "datetime": "",
+        "status": "SUCCESS",
+        "message": "Login: owner1"
+      },
+      {
+        "id": 3,
+        "datetime": "",
+        "status": "SUCCESS",
+        "message": "Login: admin1"
+      },
+      {
+        "id": 2,
+        "datetime": "",
+        "status": "SUCCESS",
+        "message": "Login: user1"
+      },
+      {
+        "id": 1,
+        "datetime": "",
+        "status": "SUCCESS",
+        "message": "Registered: course_test"
+      }
+    ],
+    "passed": true
+  },
+  {
+    "name": "Run tests user",
+    "method": "GET",
+    "path": "/api/v1.1/admin/run-tests",
+    "expected": 403,
+    "actual": 403,
+    "body": {
+      "status": 403,
+      "error": "Request failed",
+      "path": "/api/v1.1/admin/run-tests"
+    },
+    "passed": true
+  },
+  {
+    "name": "Run tests admin",
+    "method": "GET",
+    "path": "/api/v1.1/admin/run-tests",
+    "expected": 200,
+    "actual": 200,
+    "body": {
+      "status": "success",
+      "total_tests": 20,
+      "passed": 20,
+      "failed": 0,
+      "test_cases": [
+        {
+          "tc_id": 1,
+          "name": "DB handle active",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 2,
+          "name": "Users table accessible",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 3,
+          "name": "Logs table accessible",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 4,
+          "name": "Log write works",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 5,
+          "name": "Hash not empty",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 6,
+          "name": "Verify accepts valid",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 7,
+          "name": "Verify rejects invalid",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 8,
+          "name": "Hash uses unique salt",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 9,
+          "name": "Token unique",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 10,
+          "name": "Token prefix TK",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 11,
+          "name": "Math: count",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 12,
+          "name": "Math: mean",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 13,
+          "name": "Math: median",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 14,
+          "name": "Math: mode",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 15,
+          "name": "Math: variance defined",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 16,
+          "name": "Math: stddev",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 17,
+          "name": "Auth: role admin/owner",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 18,
+          "name": "Auth: user non-empty",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 19,
+          "name": "Config: TTL > 0",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 20,
+          "name": "Config: MAX_HISTORY > 0",
+          "status": "PASSED"
+        }
+      ]
+    },
+    "passed": true
+  },
+  {
+    "name": "Example calculation",
+    "method": "POST",
+    "path": "/api/v1.1/works/calc",
+    "expected": 200,
+    "actual": 200,
+    "body": {
+      "count": 3,
+      "mean": 2,
+      "median": 2,
+      "mode": null,
+      "variance": 1,
+      "std_deviation": 1
+    },
+    "passed": true
+  },
+  {
+    "name": "Example history",
+    "method": "GET",
+    "path": "/api/v1.1/works/history",
+    "expected": 200,
+    "actual": 200,
+    "body": [
+      {
+        "id": 1,
+        "datetime": "2026-12-22 13:08:11",
+        "input": {
+          "data": [
+            1,
+            2,
+            3
+          ]
+        },
+        "result": {
+          "count": 3,
+          "mean": 2,
+          "median": 2,
+          "mode": null,
+          "variance": 1,
+          "std_deviation": 1
+        }
+      }
+    ],
+    "passed": true
+  },
+  {
+    "name": "Individual guest",
+    "method": "POST",
+    "path": "/api/v1.1/works/calc-individual",
+    "expected": 401,
+    "actual": 401,
+    "body": {
+      "status": 401,
+      "error": "Request failed",
+      "path": "/api/v1.1/works/calc-individual"
+    },
+    "passed": true
+  },
+  {
+    "name": "Individual valid",
+    "method": "POST",
+    "path": "/api/v1.1/works/calc-individual",
+    "expected": 200,
+    "actual": 200,
+    "body": {
+      "roas": 2.5,
+      "net_marketing_profit": 13000,
+      "romi_percentage": 108.333
+    },
+    "passed": true
+  },
+  {
+    "name": "Individual invalid",
+    "method": "POST",
+    "path": "/api/v1.1/works/calc-individual",
+    "expected": 400,
+    "actual": 400,
+    "body": {
+      "status": 400,
+      "error": "Request failed",
+      "path": "/api/v1.1/works/calc-individual"
+    },
+    "passed": false
+  },
+  {
+    "name": "Individual history",
+    "method": "GET",
+    "path": "/api/v1.1/works/history-individual",
+    "expected": 200,
+    "actual": 200,
+    "body": [
+      {
+        "id": 2,
+        "datetime": "2026-12-22 13:08:11",
+        "input": {
+          "marketing_spend": 10000,
+          "attributed_revenue": 25000,
+          "agency_fee": 1500,
+          "production_cost": 500,
+          "period_days": 30
+        },
+        "result": {
+          "roas": 2.5,
+          "net_marketing_profit": 13000,
+          "romi_percentage": 108.333
+        }
+      },
+      {
+        "id": 1,
+        "datetime": "2026-12-22 13:08:11",
+        "input": {
+          "data": [
+            1,
+            2,
+            3
+          ]
+        },
+        "result": {
+          "count": 3,
+          "mean": 2,
+          "median": 2,
+          "mode": null,
+          "variance": 1,
+          "std_deviation": 1
+        }
+      }
+    ],
+    "passed": true
+  },
+  {
+    "name": "Own password",
+    "method": "PUT",
+    "path": "/api/v1.1/auth/users/password",
+    "expected": 200,
+    "actual": 200,
+    "body": {
+      "status": "Password updated"
+    },
+    "passed": true
+  },
+  {
+    "name": "User changes other",
+    "method": "PUT",
+    "path": "/api/v1.1/auth/users/password",
+    "expected": 403,
+    "actual": 403,
+    "body": {
+      "status": 403,
+      "error": "Request failed",
+      "path": "/api/v1.1/auth/users/password"
+    },
+    "passed": true
+  },
+  {
+    "name": "Admin changes user",
+    "method": "PUT",
+    "path": "/api/v1.1/auth/users/password",
+    "expected": 200,
+    "actual": 200,
+    "body": {
+      "status": "Password updated"
+    },
+    "passed": true
+  },
+  {
+    "name": "Admin changes owner",
+    "method": "PUT",
+    "path": "/api/v1.1/auth/users/password",
+    "expected": 403,
+    "actual": 200,
+    "body": {
+      "status": "Password updated"
+    },
+    "passed": false
+  },
+  {
+    "name": "Password nonexistent user",
+    "method": "PUT",
+    "path": "/api/v1.1/auth/users/password",
+    "expected": 404,
+    "actual": 200,
+    "body": {
+      "status": "Password updated"
+    },
+    "passed": false
+  },
+  {
+    "name": "Delete missing",
+    "method": "DELETE",
+    "path": "/api/v1.1/auth/users",
+    "expected": 404,
+    "actual": 404,
+    "body": {
+      "status": 404,
+      "error": "Request failed",
+      "path": "/api/v1.1/auth/users"
+    },
+    "passed": true
+  },
+  {
+    "name": "Delete owner protected",
+    "method": "DELETE",
+    "path": "/api/v1.1/auth/users",
+    "expected": 400,
+    "actual": 400,
+    "body": {
+      "status": 400,
+      "error": "Request failed",
+      "path": "/api/v1.1/auth/users"
+    },
+    "passed": true
+  },
+  {
+    "name": "Delete test account",
+    "method": "DELETE",
+    "path": "/api/v1.1/auth/users",
+    "expected": 200,
+    "actual": 200,
+    "body": {
+      "status": "User deleted"
+    },
+    "passed": true
+  },
+  {
+    "name": "Logout",
+    "method": "POST",
+    "path": "/api/v1.1/auth/logout",
+    "expected": 200,
+    "actual": 200,
+    "body": {
+      "message": "Logged out"
+    },
+    "passed": true
+  },
+  {
+    "name": "Profile after logout",
+    "method": "GET",
+    "path": "/api/v1.1/auth/profile",
+    "expected": 401,
+    "actual": 401,
+    "body": {
+      "status": 401,
+      "error": "Request failed",
+      "path": "/api/v1.1/auth/profile"
+    },
+    "passed": true
+  }
+]

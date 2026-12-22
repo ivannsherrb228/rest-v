@@ -1,0 +1,30 @@
+digraph G { graph [rankdir=TB, bgcolor="white", margin=0.1, nodesep=0.35, ranksep=0.35]; node [fontname="DejaVu Sans", fontsize=13, shape=box, color=black, style=solid, margin="0.14,0.09"]; edge [fontname="DejaVu Sans",fontsize=11,arrowsize=0.75,color=black];
+
+client [label="Клиент (браузер / curl)",shape=parallelogram];
+route [label="HTTP-маршрут Individual::init_routes()"];
+auth [label="Auth::auth()
+Токен → user_id"];
+db [label="SQLite
+users, sessions, works",shape=cylinder];
+parse [label="parse()
+JSON → Input"];
+valid [label="validate()
+Input → ошибка"];
+calc [label="calculate()
+Input → Output"];
+helpers [label="annualNumerator()
+calculatePremium()
+calculateInsuredSum()"];
+js [label="to_json()
+Output → JSON"];
+save [label="Маршрут: INSERT works
+и формирование HTTP-ответа"];
+resp [label="JSON-ответ клиенту",shape=parallelogram];
+client->route [label="HTTP, JSON"];
+route->auth [label="Bearer"]; auth->db [label="сессия"];
+route->parse [label="body"]; parse->valid [label="Input"]; valid->calc [label="без ошибок"];
+calc->helpers [label="параметры"]; helpers->calc [label="результат",constraint=false]; calc->js [label="Output"];
+js->save [label="JSON"]; save->db [label="данные",constraint=false]; save->resp [label="200"];
+valid->resp [label="400"]; auth->resp [label="401"];
+
+}

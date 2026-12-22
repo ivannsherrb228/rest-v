@@ -1,0 +1,10 @@
+digraph G { graph [rankdir=TB, bgcolor="white", margin=0.1, nodesep=0.35, ranksep=0.35]; node [fontname="DejaVu Sans", fontsize=13, shape=box, color=black, style=solid, margin="0.14,0.09"]; edge [fontname="DejaVu Sans",fontsize=11,arrowsize=0.75,color=black];
+
+s [label="Старт",shape=oval]; i [label="Тело JSON",shape=parallelogram]; lim [label="Длина ≤ 4096
+и начальная { ?",shape=diamond]; empty [label="Следующий символ } ?",shape=diamond]; fields [label="Разобрать поля
+(Рисунок 2.4)",peripheries=2]; success [label="Поля разобраны?",shape=diamond]; tail [label="После }
+только пробелы?",shape=diamond]; clear [label="Очистить error"]; err [label="Сохранить сообщение
+об ошибке"]; out [label="Вернуть Input",shape=parallelogram]; e [label="Окончание",shape=oval];
+s->i->lim; lim->empty[label="Да"]; lim->err[label="Нет"]; empty->tail[label="Да"]; empty->fields[label="Нет"]; fields->success; success->tail[label="Да"]; success->err[label="Нет"]; tail->clear[label="Да"]; tail->err[label="Нет"]; clear->out; err->out; out->e;
+
+}

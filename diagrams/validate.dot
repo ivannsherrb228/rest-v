@@ -1,0 +1,9 @@
+digraph G { graph [rankdir=TB, bgcolor="white", margin=0.1, nodesep=0.35, ranksep=0.35]; node [fontname="DejaVu Sans", fontsize=13, shape=box, color=black, style=solid, margin="0.14,0.09"]; edge [fontname="DejaVu Sans",fontsize=11,arrowsize=0.75,color=black];
+
+s [label="Старт",shape=oval]; i [label="Input",shape=parallelogram]; p [label="Ошибка parse?",shape=diamond]; fields [label="5 общих полей
+присутствуют?",shape=diamond]; mode [label="mode = 1 или 2?",shape=diamond]; req [label="Выбрать insured_sum / budget"]; exact [label="Нужное поле есть
+и всего 6 полей?",shape=diamond]; r [label="Проверить диапазоны
+(Рисунок 2.6)",peripheries=2]; err [label="Вернуть строку ошибки",shape=parallelogram]; e [label="Окончание",shape=oval];
+s->i->p; p->err[label="Да"]; p->fields[label="Нет"]; fields->err[label="Нет"]; fields->mode[label="Да"]; mode->err[label="Нет"]; mode->req[label="Да"]; req->exact; exact->err[label="Нет"]; exact->r[label="Да"]; r->e; err->e;
+
+}

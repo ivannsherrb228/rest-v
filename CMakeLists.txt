@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.10)
+cmake_minimum_required(VERSION 3.15)
 project(rest_c_server VERSION 1.0)
 
 # ----------------------------------------------------------------------------
@@ -28,5 +28,8 @@ if(WIN32)
 else()
     # Linux / macOS: системная SQLite
     find_package(SQLite3 REQUIRED)
-    target_link_libraries(rest_server PRIVATE SQLite3::SQLite3)
+    target_link_libraries(rest_server PRIVATE SQLite::SQLite3)
 endif()
+enable_testing()
+add_executable(test_insurance tests/test_insurance.cpp)
+add_test(NAME insurance_module COMMAND test_insurance)

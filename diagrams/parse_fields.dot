@@ -1,0 +1,9 @@
+digraph G { graph [rankdir=TB, bgcolor="white", margin=0.1, nodesep=0.35, ranksep=0.35]; node [fontname="DejaVu Sans", fontsize=13, shape=box, color=black, style=solid, margin="0.14,0.09"]; edge [fontname="DejaVu Sans",fontsize=11,arrowsize=0.75,color=black];
+
+s [label="Старт разбора полей",shape=oval]; f [label="Прочитать имя, число, разделитель"]; match [label="Синтаксис поля
+корректен?",shape=diamond]; dup [label="Ключ уже есть?",shape=diamond]; number [label="Число конечное
+и разобрано?",shape=diamond]; save [label="Записать values[key]"]; close [label="Разделитель } ?",shape=diamond]; err [label="Установить причину
+ошибки"]; success [label="Вернуть успешный статус",shape=oval]; fail [label="Вернуть отказ",shape=oval];
+s->f->match; match->dup[label="Да"]; match->err[label="Нет"]; dup->err[label="Да"]; dup->number[label="Нет"]; number->err[label="Нет"]; number->save[label="Да"]; save->close; close->f[label="Нет"]; close->success[label="Да"]; err->fail;
+
+}

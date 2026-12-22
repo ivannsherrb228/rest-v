@@ -1,0 +1,418 @@
+[
+  {
+    "name": "01_health",
+    "method": "GET",
+    "path": "/health",
+    "expected": 200,
+    "actual": 200,
+    "passed": true,
+    "response": {
+      "status": "ok"
+    },
+    "screenshot": null
+  },
+  {
+    "name": "02_register",
+    "method": "POST",
+    "path": "/api/v1.1/auth/register",
+    "expected": 200,
+    "actual": 200,
+    "passed": true,
+    "response": {
+      "message": "User registered"
+    },
+    "screenshot": null
+  },
+  {
+    "name": "03_login",
+    "method": "POST",
+    "path": "/api/v1.1/auth/login",
+    "expected": 200,
+    "actual": 200,
+    "passed": true,
+    "response": {
+      "token": "[hidden]",
+      "role": "user"
+    },
+    "screenshot": null
+  },
+  {
+    "name": "04_profile",
+    "method": "GET",
+    "path": "/api/v1.1/auth/profile",
+    "expected": 200,
+    "actual": 200,
+    "passed": true,
+    "response": {
+      "username": "shcherbatyuk_ip_demo",
+      "role": "user",
+      "ttl_seconds_left": 300
+    },
+    "screenshot": null
+  },
+  {
+    "name": "05_direct",
+    "method": "POST",
+    "path": "/api/v1.1/works/calc-individual",
+    "expected": 200,
+    "actual": 200,
+    "passed": true,
+    "response": {
+      "mode": 1,
+      "insured_sum": 4000000,
+      "annual_tariff_percent": 0.28125,
+      "period_tariff_percent": 0.28125,
+      "premium": 11250.0,
+      "limit_reached": false
+    },
+    "screenshot": null
+  },
+  {
+    "name": "06_inverse",
+    "method": "POST",
+    "path": "/api/v1.1/works/calc-individual",
+    "expected": 200,
+    "actual": 200,
+    "passed": true,
+    "response": {
+      "mode": 2,
+      "insured_sum": 4000000,
+      "annual_tariff_percent": 0.28125,
+      "period_tariff_percent": 0.28125,
+      "premium": 11250.0,
+      "limit_reached": false
+    },
+    "screenshot": null
+  },
+  {
+    "name": "07_invalid",
+    "method": "POST",
+    "path": "/api/v1.1/works/calc-individual",
+    "expected": 400,
+    "actual": 400,
+    "passed": true,
+    "response": {
+      "error": "Missing field: property_type"
+    },
+    "screenshot": null
+  },
+  {
+    "name": "08_history",
+    "method": "GET",
+    "path": "/api/v1.1/works/history-individual?limit=10",
+    "expected": 200,
+    "actual": 200,
+    "passed": true,
+    "response": [
+      {
+        "id": 2,
+        "datetime": "2026-12-22 13:17:28",
+        "input": {
+          "property_type": 2,
+          "risk_level": 2,
+          "security": 1,
+          "months": 12,
+          "mode": 2,
+          "budget": 11250
+        },
+        "result": {
+          "mode": 2,
+          "insured_sum": 4000000,
+          "annual_tariff_percent": 0.28125,
+          "period_tariff_percent": 0.28125,
+          "premium": 11250.0,
+          "limit_reached": false
+        }
+      },
+      {
+        "id": 1,
+        "datetime": "2026-12-22 13:17:28",
+        "input": {
+          "property_type": 2,
+          "risk_level": 2,
+          "security": 1,
+          "months": 12,
+          "mode": 1,
+          "insured_sum": 4000000
+        },
+        "result": {
+          "mode": 1,
+          "insured_sum": 4000000,
+          "annual_tariff_percent": 0.28125,
+          "period_tariff_percent": 0.28125,
+          "premium": 11250.0,
+          "limit_reached": false
+        }
+      }
+    ],
+    "screenshot": null
+  },
+  {
+    "name": "09_access_denied",
+    "method": "GET",
+    "path": "/api/v1.1/admin/run-tests",
+    "expected": 403,
+    "actual": 403,
+    "passed": true,
+    "response": {
+      "status": 403,
+      "error": "Request failed",
+      "path": "/api/v1.1/admin/run-tests"
+    },
+    "screenshot": null
+  },
+  {
+    "name": "logout_user",
+    "method": "POST",
+    "path": "/api/v1.1/auth/logout",
+    "expected": 200,
+    "actual": 200,
+    "passed": true,
+    "response": {
+      "message": "Logged out"
+    },
+    "screenshot": null
+  },
+  {
+    "name": "login_admin",
+    "method": "POST",
+    "path": "/api/v1.1/auth/login",
+    "expected": 200,
+    "actual": 200,
+    "passed": true,
+    "response": {
+      "token": "[hidden]",
+      "role": "admin"
+    },
+    "screenshot": null
+  },
+  {
+    "name": "10_autotests",
+    "method": "GET",
+    "path": "/api/v1.1/admin/run-tests",
+    "expected": 200,
+    "actual": 200,
+    "passed": true,
+    "response": {
+      "status": "success",
+      "total_tests": 40,
+      "passed": 40,
+      "failed": 0,
+      "test_cases": [
+        {
+          "tc_id": 1,
+          "name": "DB handle active",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 2,
+          "name": "Users table accessible",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 3,
+          "name": "Logs table accessible",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 4,
+          "name": "Log write works",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 5,
+          "name": "Hash not empty",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 6,
+          "name": "Verify accepts valid",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 7,
+          "name": "Verify rejects invalid",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 8,
+          "name": "Hash uses unique salt",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 9,
+          "name": "Token unique",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 10,
+          "name": "Token prefix TK",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 11,
+          "name": "Math: count",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 12,
+          "name": "Math: mean",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 13,
+          "name": "Math: median",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 14,
+          "name": "Math: mode",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 15,
+          "name": "Math: variance defined",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 16,
+          "name": "Math: stddev",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 17,
+          "name": "Auth: role admin/owner",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 18,
+          "name": "Auth: user non-empty",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 19,
+          "name": "Config: TTL > 0",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 20,
+          "name": "Config: MAX_HISTORY > 0",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 21,
+          "name": "Insurance: Apartment",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 22,
+          "name": "Insurance: House medium risk secured",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 23,
+          "name": "Insurance: Commercial short term",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 24,
+          "name": "Insurance: Minimum amount term",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 25,
+          "name": "Insurance: Maximum amount",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 26,
+          "name": "Insurance: Inverse exact",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 27,
+          "name": "Insurance: Inverse floor",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 28,
+          "name": "Insurance: Inverse capped",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 29,
+          "name": "Insurance: Invalid mode",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 30,
+          "name": "Insurance: Bad property",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 31,
+          "name": "Insurance: Fractional risk",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 32,
+          "name": "Insurance: Bad security",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 33,
+          "name": "Insurance: Zero months",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 34,
+          "name": "Insurance: Excess term",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 35,
+          "name": "Insurance: Zero sum",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 36,
+          "name": "Insurance: Negative budget",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 37,
+          "name": "Insurance: Missing sum",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 38,
+          "name": "Insurance: Unexpected field",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 39,
+          "name": "Insurance: Invalid numeric type",
+          "status": "PASSED"
+        },
+        {
+          "tc_id": 40,
+          "name": "Insurance: Duplicate field",
+          "status": "PASSED"
+        }
+      ]
+    },
+    "screenshot": null
+  },
+  {
+    "name": "logout_admin",
+    "method": "POST",
+    "path": "/api/v1.1/auth/logout",
+    "expected": 200,
+    "actual": 200,
+    "passed": true,
+    "response": {
+      "message": "Logged out"
+    },
+    "screenshot": null
+  }
+]

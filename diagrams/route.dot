@@ -1,0 +1,8 @@
+digraph G { graph [rankdir=TB, bgcolor="white", margin=0.1, nodesep=0.35, ranksep=0.35]; node [fontname="DejaVu Sans", fontsize=13, shape=box, color=black, style=solid, margin="0.14,0.09"]; edge [fontname="DejaVu Sans",fontsize=11,arrowsize=0.75,color=black];
+
+st [label="Старт",shape=oval]; req [label="Получить HTTP-запрос",shape=parallelogram]; auth [label="Auth::auth():
+токен действителен?",shape=diamond]; unauth [label="Ответ 401",shape=parallelogram]; p [label="parse(body)",shape=box,peripheries=2]; v [label="validate(Input)",peripheries=2]; ok [label="Ошибка
+отсутствует?",shape=diamond]; bad [label="Ответ 400 + причина",shape=parallelogram]; calc [label="calculate(Input)",peripheries=2]; js [label="to_json(Output)",peripheries=2]; db [label="Записать в works"]; res [label="Ответ 200 + JSON",shape=parallelogram]; end [label="Окончание",shape=oval];
+st->req->auth; auth->unauth[label="Нет"]; auth->p[label="Да"]; unauth->end; p->v->ok; ok->bad[label="Нет"]; bad->end; ok->calc[label="Да"]; calc->js->db->res->end;
+
+}

@@ -1,0 +1,6 @@
+digraph G { graph [rankdir=TB, bgcolor="white", margin=0.1, nodesep=0.35, ranksep=0.35]; node [fontname="DejaVu Sans", fontsize=13, shape=box, color=black, style=solid, margin="0.14,0.09"]; edge [fontname="DejaVu Sans",fontsize=11,arrowsize=0.75,color=black];
+
+s [label="Старт",shape=oval]; cases [label="Создать массив 20 случаев\nи пустой results"]; next [label="Есть следующий\nтест?",shape=diamond]; pv [label="parse(body), validate(Input)"]; err [label="Ожидается ошибка?",shape=diamond]; compare_err [label="Сравнить строку ошибки"]; ok [label="Валидация успешна?",shape=diamond]; calc [label="calculate(Input)";peripheries=2]; comp [label="Сравнить mode, сумму, тарифы,\nпремию, признак лимита"]; fail [label="passed = false"]; add [label="Добавить результат в results"]; ret [label="Вернуть results",shape=parallelogram]; e [label="Окончание",shape=oval];
+s->cases->next; next->ret[label="Нет"]; next->pv[label="Да"]; pv->err; err->compare_err[label="Да"]; err->ok[label="Нет"]; ok->calc[label="Да"]; ok->fail[label="Нет"]; calc->comp; comp->add; compare_err->add; fail->add; add->next; ret->e;
+
+}

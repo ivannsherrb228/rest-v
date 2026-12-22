@@ -1,0 +1,5 @@
+digraph G { graph [rankdir=TB, bgcolor="white", margin=0.1, nodesep=0.35, ranksep=0.35]; node [fontname="DejaVu Sans", fontsize=13, shape=box, color=black, style=solid, margin="0.14,0.09"]; edge [fontname="DejaVu Sans",fontsize=11,arrowsize=0.75,color=black];
+
+s [label="Старт",shape=oval]; i [label="type, risk, security",shape=parallelogram]; op [label="A = BASE_BP[type − 1] ×\nRISK_PCT[risk − 1] ×\nSECURITY_PCT[security]"]; out [label="Вернуть A",shape=parallelogram]; e [label="Окончание",shape=oval]; s->i->op->out->e;
+
+}

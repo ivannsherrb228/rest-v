@@ -1,0 +1,6 @@
+digraph G { graph [rankdir=TB, bgcolor="white", margin=0.1, nodesep=0.35, ranksep=0.35]; node [fontname="DejaVu Sans", fontsize=13, shape=box, color=black, style=solid, margin="0.14,0.09"]; edge [fontname="DejaVu Sans",fontsize=11,arrowsize=0.75,color=black];
+
+s [label="Старт",shape=oval]; i [label="x, lo, hi",shape=parallelogram]; q [label="x конечное, lo ≤ x ≤ hi\nи floor(x) = x?",shape=diamond]; yes [label="Вернуть true",shape=parallelogram]; no [label="Вернуть false",shape=parallelogram]; e [label="Окончание",shape=oval];
+s->i->q; q->yes[label="Да"]; q->no[label="Нет"]; yes->e; no->e;
+
+}

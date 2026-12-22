@@ -1,0 +1,6 @@
+digraph G { graph [rankdir=TB, bgcolor="white", margin=0.1, nodesep=0.35, ranksep=0.35]; node [fontname="DejaVu Sans", fontsize=13, shape=box, color=black, style=solid, margin="0.14,0.09"]; edge [fontname="DejaVu Sans",fontsize=11,arrowsize=0.75,color=black];
+
+s [label="Начало",shape=oval]; r [label="results = runTests()",peripheries=2]; n [label="passed = 0"]; next [label="Есть следующий\nрезультат?",shape=diamond]; ok [label="r.passed?",shape=diamond]; inc [label="passed = passed + 1"]; print [label="Вывести имя, ожидание,\nфакт и статус",shape=parallelogram]; total [label="Вывести passed / results.size()",shape=parallelogram]; all [label="Все тесты прошли?",shape=diamond]; ret0 [label="return 0"]; ret1 [label="return 1"]; e [label="Конец",shape=oval];
+s->r->n->next; next->ok[label="Да"]; ok->inc[label="Да"]; ok->print[label="Нет"]; inc->print; print->next; next->total[label="Нет"]; total->all; all->ret0[label="Да"]; all->ret1[label="Нет"]; ret0->e; ret1->e;
+
+}

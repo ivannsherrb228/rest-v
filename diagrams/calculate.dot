@@ -1,0 +1,8 @@
+digraph G { graph [rankdir=TB, bgcolor="white", margin=0.1, nodesep=0.35, ranksep=0.35]; node [fontname="DejaVu Sans", fontsize=13, shape=box, color=black, style=solid, margin="0.14,0.09"]; edge [fontname="DejaVu Sans",fontsize=11,arrowsize=0.75,color=black];
+
+s [label="Старт",shape=oval]; in [label="Проверенные данные Input",shape=parallelogram]; num [label="annual = B[type] × R[risk] × K[security]
+num = annual × months",shape=box]; mode [label="mode = 1?",shape=diamond]; direct [label="sum = insured_sum"]; inv [label="sum = calculateInsuredSum(budget, num)",peripheries=2]; p [label="premium_kopecks = calculatePremium(sum, num)",peripheries=2]; out [label="Output: сумма, тарифы, премия,
+признак лимита",shape=parallelogram]; e [label="Окончание",shape=oval];
+s->in->num->mode; mode->direct[label="Да"]; mode->inv[label="Нет"]; direct->p; inv->p; p->out->e;
+
+}

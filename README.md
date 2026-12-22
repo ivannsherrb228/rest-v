@@ -1,240 +1,70 @@
-# Описание проекта (REST-API C++ RBAC)
+# Система расчета тарифов на страхование имущества
 
-Проект собирается **без внешних зависимостей** (кроме SQLite) и работает
-на Windows, Linux и macOS
+Учебный проект: Щербатюк Иван Павлович, УИБО-04-25. C++17, REST API, SQLite. Основой послужил учебный сервер mal-corp/rest-c из предоставленного архива курса (исходная лицензия сохранена). Сервер предназначен для локального запуска, не для эксплуатации. Тарифы и коэффициенты — условные учебные значения, не предложения страховщиков.
 
-[ТЗ для индивидуального выполнения](https://github.com/mal-corp/rest-c/blob/main/src/modules/individual/README.md)
+## Сборка и запуск
 
----
-
-## Возможности
-
-- **Многопоточность** — `httplib` обрабатывает каждый запрос в отдельном
-  потоке из пула.
-- **Авторизация через Bearer-токены** — с ограниченным временем жизни
-  (TTL Time to Live настраивается).
-- **RBAC** — Role-Based Access Control, три роли: `user`, `admin`, `owner`. Доступ к защищённым
-  эндпоинтам проверяется.
-- **Безопасные пароли** — соль + Secure Hash Algorithm SHA-256. В БД пароли в открытом виде
-  не хранятся.
-- **SQL-защита** — Structured Query Language, все запросы параметризованы через `?` (нет
-  SQL-инъекций).
-- **JSON** — JavaScript Object Notation все ответы возвращаются в формате JSON.
-- **Единый формат ошибок** — middleware перехватывает исключения и
-  стандартизирует ответы.
-- **CORS** — Cross-Origin Resource Sharing, браузерные клиенты (fetch/AJAX) работают из коробки.
-- **Healthcheck** — `GET /health` для мониторинга.
-- **Логирование** — каждый запрос пишется в консоль и в таблицу `logs`.
-
----
-
-## Структура проекта
-
+**macOS** (Xcode Command Line Tools; CMake 3.15+ необязателен):
+```bash
+xcode-select --install # только если инструменты не установлены
+clang++ -std=c++17 -pthread main.cpp -lsqlite3 -o rest_server
+./rest_server
 ```
-REST-API/
-├── CMakeLists.txt                          Сборка
-├── main.cpp                                Точка входа + middleware
-├── README.md                               Этот файл
-└── src/
-    ├── json.hpp                            Сборка JSON-ответов
-    ├── crypto.hpp                          SHA-256, пароли, токены
-    ├── database.hpp                        Работа с SQLite + конфиг
-    │
-    ├── routes/
-    │   ├── auth.hpp                        8 эндпоинтов авторизации
-    │   └── public.hpp                      Счётчики, история, admin-эндпоинты
-    │
-    ├── modules/
-    │   ├── example/
-    │   │   └── stats.hpp                   Демо: статистика (как пример)
-    │   └── individual/
-    │       ├── task.hpp                    Каркас индивидуального задания (не трогать)
-    │       ├── variant_roi.hpp             Пример: ROMI/ROAS
-    │       └── README.md                   ТЗ-Инструкция к выполнению
-    │
-    └── lib/
-        ├── httplib.h                       Сторонний HTTP-движок
-        └── sqlite_loader.hpp               Загрузчик SQLite
-```
-
-
----
-
-## Быстрый старт
-
-### Windows (w64devkit)
-
-Проект протестирован с портативным GCC-дистрибутивом
-[w64devkit](https://github.com/skeeto/w64devkit/releases).
-
+**Windows** (Visual Studio Build Tools с C++ и CMake, Developer PowerShell):
 ```powershell
-# 1. Убедитесь, что sqlite3.dll лежит рядом с .exe, ИЛИ
-#    используется встроенный winsqlite3.dll (Windows 10+).
-
-# 2. Сборка
-cd C:\wp\cpp\REST-API
-Remove-Item -Recurse -Force CMakeCache.txt, CMakeFiles, build.ninja, .ninja_deps, .ninja_log, cmake_install.cmake -ErrorAction SilentlyContinue
-cmake .
-cmake --build .
-
-# 3. Запуск
-.\rest_server.exe
+cmake -S . -B build
+cmake --build build --config Release
+.\build\Release\rest_server.exe
 ```
-
-### Linux (Ubuntu/Debian) 
-[cmake](https://cmake.org/download/).
-
+**Linux** (GCC, SQLite dev, CMake):
 ```bash
-sudo apt update
-sudo apt install -y build-essential cmake sqlite3 libsqlite3-dev
-
-cd REST-API
-cmake .
-cmake --build .
-./rest_server
+cmake -S . -B build
+cmake --build build
+./build/rest_server
 ```
+На Windows используется SQLite из winsqlite3.dll либо sqlite3.dll. Запускать из корня проекта; база создаётся в data/rest.db. Сервер слушает 127.0.0.1:8080. Откройте frontend/index.html. Демонстрационные учётные записи user1, admin1, owner1 (пароль совпадает с именем); реальные данные не вводить.
 
-### macOS
+## Контракт
 
-```bash
-xcode-select --install
-brew install cmake sqlite
+POST /api/v1.1/works/calc-individual (Authorization: Bearer TOKEN, Content-Type: application/json).
 
-cd REST-API
-cmake .
-cmake --build .
-./rest_server
+Общие поля — целые числа: mode (1/2), property_type (1 квартира, 2 дом, 3 коммерческий объект), risk_level (1 низкий, 2 средний, 3 высокий), security (0 нет, 1 есть), months (1–12). Ровно одно дополнительное поле: insured_sum (mode=1) или budget (mode=2); оба в целых рублях от 1 до 1 000 000 000.
+
+| Тип имущества | Базовый годовой тариф |
+| --- | --- |
+| Квартира | 0,15 % |
+| Дом | 0,25 % |
+| Коммерческий объект | 0,40 % |
+
+Коэффициент риска 1; 1,25; 1,5. Коэффициент защиты 1 без защиты или 0,9 при её наличии. Тариф за срок равен годовому тарифу, умноженному на months/12. Премия — сумма страхования × тариф за срок / 100; округляется до копеек. Обратная задача вычисляет максимум целых рублей страховой суммы без превышения бюджета по неокруглённой премии, не более 1 млрд руб. Расчёт ведётся на целых числах, исключая погрешность при определении максимума.
+
+Прямая задача:
+```json
+{"mode":1,"property_type":2,"risk_level":2,"security":1,"months":12,"insured_sum":4000000}
 ```
-
-Успешный запуск:
-
+Обратная задача:
+```json
+{"mode":2,"property_type":2,"risk_level":2,"security":1,"months":12,"budget":11250}
 ```
-=============================================
-  Server running on http://localhost:8080
-  Healthcheck: http://localhost:8080/health
-=============================================
-```
-
-### Стартовые пользователи
-
-При первом запуске создаются три аккаунта:
-
-| Логин    | Пароль   | Роль    |
-|----------|----------|---------|
-| `owner1` | `owner1` | owner   |
-| `admin1` | `admin1` | admin   |
-| `user1`  | `user1`  | user    |
-
-
-### Web-коллекция для тестирования и работы: `frontend\index.html`
-
----
-
-## Безопасность
-
-| Механизм | Реализация |
-|----------|-----------|
-| Хеширование паролей | Соль + SHA-256 (`<salt>$<hash>`) |
-| Генерация токенов | `std::mt19937_64` + `std::random_device` |
-| SQL-инъекции | Все запросы параметризованы через `?` |
-| JSON-инъекции | Все строки проходят через `jesc()` |
-| RBAC | Проверка роли в защищённых эндпоинтах |
-| TTL токена | Сессии истекают через `TOKEN_TTL_SECONDS` |
-| Многопоточность | Мьютекс `db_lock` на всех запросах к БД |
-| Размер запроса | Ограничение 1 МБ в `main.cpp` |
-
-**Для продакшена дополнительно:**
-- Использовать PBKDF2/bcrypt/argon2 вместо SHA-256.
-- Настроить HTTPS (TLS).
-- Разрешить CORS не для `*`, а для конкретных доменов.
-- Ограничить rate-limit по IP.
-
----
-
+В обоих случаях тариф 0,28125 %, сумма 4 000 000 руб. и премия 11 250 руб. Ответ: mode, insured_sum, annual_tariff_percent, period_tariff_percent, premium, limit_reached (true в обратной задаче при достижении 1 млрд руб.).
 
 ## Тестирование
 
-### Проверка SQL-инъекций
-
 ```bash
-curl -X POST http://localhost:8080/api/v1.1/auth/login \
-  -H "Content-Type: application/json" \
-  -d '{"username":"'"'"' OR 1=1 --","password":"x"}'
-# → 401 Invalid credentials (инъекция не проходит)
+g++ -std=c++17 tests/test_insurance.cpp -o test_insurance
+./test_insurance
 ```
-
-### Проверка RBAC
-
+При наличии CMake: `ctest --test-dir build -C Release --output-on-failure`. Маршрут /api/v1.1/admin/run-tests — 20 базовых и 20 индивидуальных тестов. Запуск HTTP-тестов требует остановить текущий сервер. Скрипты используют временную БД, не меняют существующую.
 ```bash
-# Логин как обычный user
-curl -X POST http://localhost:8080/api/v1.1/auth/login \
-  -H "Content-Type: application/json" \
-  -d '{"username":"user1","password":"user1"}'
-
-# Попытка получить список пользователей — 403
-curl http://localhost:8080/api/v1.1/auth/users \
-  -H "Authorization: Bearer <USER_TOKEN>"
+python3 tests/http_checks.py ./rest_server insurance evidence_local
+python3 tests/capture_coursework.py --binary ./rest_server --api-only --output api_evidence
 ```
+В evidence хранятся действительные протоколы испытаний в Linux. Базовый вариант восстановлен из учебного архива (ROMI/ROAS, 20 тестов, исходная обработка ошибок). Четыре отклонения RBAC сохранены и описаны в отчёте. На macOS (arm64, Apple Clang 21.0.0) подтверждены 13 из 13 HTTP-проверок и 40 из 40 встроенных тестов; протокол — `evidence/macos-checks.json`. Результаты CI для Linux, Windows и macOS доступны во вкладке Actions после запуска.
 
+## Получение скриншотов на macOS
 
-## Решение проблем
-
-### `sqlite3.dll not found`
-
-**Причина:** Windows не нашла SQLite.
-**Решение:**
-- Скачайте `sqlite3.dll` с https://www.sqlite.org/download.html
-  (раздел **Precompiled Binaries for Windows**).
-- Положите рядом с `rest_server.exe`.
-- **Или** запустите на Windows 10/11 — подхватится встроенный
-  `winsqlite3.dll` из `C:\Windows\System32`.
-
-### `[ERROR] bind: Address already in use`
-
-**Причина:** порт 8080 занят другим процессом.
-**Решение:**
-
-```powershell
-Get-Process | Where-Object { $_.ProcessName -match "rest_server" }
-Stop-Process -Name rest_server -Force
+Распакуйте архив, откройте Terminal и перейдите в каталог проекта. Выполните:
+```bash
+bash Снять_скриншоты_macOS.command
 ```
-
-Или измените порт в `main.cpp`:
-
-```cpp
-svr.listen("0.0.0.0", 8081);
-```
-
-### 401 Unauthorized после логина
-
-**Причины:**
-1. Токен просрочен (по умолчанию 5 минут).
-2. Сервер был перезапущен — таблица `sessions` очищается при старте.
-3. В заголовке пропущен `Bearer `.
-
-**Решение:** залогиньтесь заново, скопируйте свежий токен.
-
-### 403 Forbidden на `/auth/users`
-
-**Причина:** у текущего пользователя роль `user`, а не `admin`/`owner`.
-**Решение:** залогиньтесь как `admin1` / `admin1`.
-
-
-### Очистить базу
-
-```powershell
-# Остановите сервер, удалите файл, перезапустите
-Remove-Item data\rest.db
-.\rest_server.exe
-```
-
-При следующем запуске схема пересоздастся, стартовые пользователи
-появятся снова.
-
----
-
-## Лицензия
-
-Учебный проект. Сторонние библиотеки:
-- [`cpp-httplib`](https://github.com/yhirose/cpp-httplib) — MIT.
-- [`SQLite`](https://sqlite.org) — Public Domain.
+Скрипт установит Playwright в отдельное временное окружение, соберёт сервер, запустит его на временной базе и выполнит реальные HTTP-запросы через браузер. Сохраняет десять PNG и протоколы в папку и ZIP «Скриншоты_ГГГГММДД_ЧЧММСС». Интернет нужен для установки Playwright и при необходимости Chromium. Если порт 8080 занят, остановите другой сервер. Ничего из этой папки не подменяется изображениями-макетами.

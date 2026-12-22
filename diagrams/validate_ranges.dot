@@ -1,0 +1,11 @@
+digraph G { graph [rankdir=TB, bgcolor="white", margin=0.1, nodesep=0.35, ranksep=0.35]; node [fontname="DejaVu Sans", fontsize=13, shape=box, color=black, style=solid, margin="0.14,0.09"]; edge [fontname="DejaVu Sans",fontsize=11,arrowsize=0.75,color=black];
+
+s [label="Старт проверки диапазонов",shape=oval]; property [label="property_type —
+целое от 1 до 3?",shape=diamond]; risk [label="risk_level —
+целое от 1 до 3?",shape=diamond]; security [label="security = 0 или 1?",shape=diamond]; months [label="months — целое
+от 1 до 12?",shape=diamond]; amount [label="Сумма / бюджет — целое
+от 1 до 1 млрд?",shape=diamond]; err [label="Вернуть конкретную
+строку ошибки",shape=parallelogram]; ok [label="Вернуть пустую строку",shape=parallelogram]; e [label="Окончание",shape=oval];
+s->property; property->risk[label="Да"]; property->err[label="Нет"]; risk->security[label="Да"]; risk->err[label="Нет"]; security->months[label="Да"]; security->err[label="Нет"]; months->amount[label="Да"]; months->err[label="Нет"]; amount->err[label="Нет"]; amount->ok[label="Да"]; err->e; ok->e;
+
+}

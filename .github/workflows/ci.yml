@@ -1,0 +1,27 @@
+name: Build and test
+on: [push, pull_request]
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: SQLite on Ubuntu
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
+      - name: Configure
+        run: cmake -S . -B build
+      - name: Build
+        run: cmake --build build --config Release
+      - name: Module tests
+        run: ctest --test-dir build -C Release --output-on-failure
+      - name: HTTP smoke test
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then
+            python tests/capture_coursework.py --binary build/Release/rest_server.exe --api-only --output ci-evidence
+          else
+            python3 tests/capture_coursework.py --binary build/rest_server --api-only --output ci-evidence
+          fi
