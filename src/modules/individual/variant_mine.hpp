@@ -1,6 +1,7 @@
 #pragma once
 #include <string>
 #include <map>
+#include <set>
 #include <regex>
 #include <sstream>
 #include <locale>
@@ -20,6 +21,7 @@ inline constexpr std::int64_t SECURITY_PCT[] = {100, 90};
 
 struct Input {
     std::map<std::string, double> values;
+    std::set<std::string> fractional_fields;
     std::string error;
 };
 
@@ -30,6 +32,39 @@ struct Output {
     std::int64_t premium_kopecks;
     bool limit_reached;
 };
+
+// Проверяем целочисленность исходной записи JSON, до округления в double.
+// Например, 2.0000000000000000001 и 1e-9999 не являются целыми числами.
+inline bool isExactInteger(const std::string& number) {
+    const auto exponent_pos = number.find_first_of("eE");
+    const auto mantissa_end = exponent_pos == std::string::npos
+        ? number.size() : exponent_pos;
+    const auto dot = number.find('.');
+    const int decimals = dot < mantissa_end
+        ? static_cast<int>(mantissa_end - dot - 1) : 0;
+    int trailing_zeros = 0;
+    bool nonzero = false;
+    for (std::size_t i = 0; i < mantissa_end; ++i) {
+        const char ch = number[i];
+        if (ch == '-' || ch == '.') continue;
+        if (ch == '0') ++trailing_zeros;
+        else { nonzero = true; trailing_zeros = 0; }
+    }
+    if (!nonzero) return true;
+
+    int exponent = 0;
+    if (exponent_pos != std::string::npos) {
+        std::size_t i = exponent_pos + 1;
+        const bool negative = number[i] == '-';
+        if (number[i] == '+' || number[i] == '-') ++i;
+        // Тело запроса ограничено 4096 байтами; насыщение предотвращает
+        // переполнение при очень длинном показателе степени.
+        for (; i < number.size(); ++i)
+            exponent = std::min(8192, exponent * 10 + number[i] - '0');
+        if (negative) exponent = -exponent;
+    }
+    return exponent >= decimals - trailing_zeros;
+}
 
 // Разбор плоского объекта: фиксированные имена, только числа JSON.
 inline Input parse(const std::string& body) {
@@ -65,6 +100,7 @@ inline Input parse(const std::string& body) {
                 in.error = "Number out of range: " + key;
                 return in;
             }
+            if (!isExactInteger(match[2].str())) in.fractional_fields.insert(key);
             in.values[key] = value;
             pos = match[0].second;
             if (match[3].str() == "}") break;
@@ -87,19 +123,19 @@ inline std::string validate(const Input& in) {
         if (!v.count(key)) return std::string("Missing field: ") + key;
     }
     const double mode = v.at("mode");
-    if (mode != 1 && mode != 2) return "mode must be 1 or 2";
+    if (in.fractional_fields.count("mode") || (mode != 1 && mode != 2)) return "mode must be 1 or 2";
     const std::string required = mode == 1 ? "insured_sum" : "budget";
     if (!v.count(required)) return "Missing field: " + required;
     if (v.size() != 6) return "Unexpected field";
-    if (!inRange(v.at("property_type"), 1, 3))
+    if (in.fractional_fields.count("property_type") || !inRange(v.at("property_type"), 1, 3))
         return "property_type must be an integer in [1, 3]";
-    if (!inRange(v.at("risk_level"), 1, 3))
+    if (in.fractional_fields.count("risk_level") || !inRange(v.at("risk_level"), 1, 3))
         return "risk_level must be an integer in [1, 3]";
-    if (!inRange(v.at("security"), 0, 1))
+    if (in.fractional_fields.count("security") || !inRange(v.at("security"), 0, 1))
         return "security must be 0 or 1";
-    if (!inRange(v.at("months"), 1, 12))
+    if (in.fractional_fields.count("months") || !inRange(v.at("months"), 1, 12))
         return "months must be an integer in [1, 12]";
-    if (!inRange(v.at(required), 1, MAX_SUM))
+    if (in.fractional_fields.count(required) || !inRange(v.at(required), 1, MAX_SUM))
         return required + " must be an integer in [1, 1000000000]";
     return "";
 }
