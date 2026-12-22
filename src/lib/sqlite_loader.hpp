@@ -4,13 +4,13 @@
 //
 // На Windows: подтягиваем функции из sqlite3.dll в рантайме через
 //             LoadLibrary/GetProcAddress. Сам DLL кладём рядом с .exe.
-// На Linux/macOS: просто подключаем системный <sqlite3.h> — он уже есть.
+// При линковке через CMake и на Linux/macOS используется <sqlite3.h>.
 //
 // Используется ТОЛЬКО этот набор функций. Если понадобится новая —
 // добавьте её в оба блока (#if defined(_WIN32) && !defined(REST_USE_CMAKE_SQLITE) и #else).
 // ============================================================================
 
-#ifdef _WIN32
+#if defined(_WIN32) && !defined(REST_USE_CMAKE_SQLITE)
 
 #include <windows.h>
 #include <iostream>
